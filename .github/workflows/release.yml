@@ -29,14 +29,18 @@ jobs:
     runs-on: ${{ matrix.runner }}
     container: ${{ matrix.image }}
     steps:
+      - name: Configure pacman for container
+        run: |
+          grep -q '^DisableSandbox' /etc/pacman.conf || sed -i '/^\[options\]/a DisableSandbox' /etc/pacman.conf
+
       - name: Install git
-        run: pacman -Sy --noconfirm --needed git
+        run: pacman -Syu --noconfirm --needed git
 
       - uses: actions/checkout@v4
 
       - name: Install build dependencies
         run: |
-          pacman -Sy --noconfirm --needed \
+          pacman -S --noconfirm --needed \
             base-devel cmake gcc make rust cargo \
             qt6-base qt6-declarative qt6-svg qt6-wayland qt6-tools \
             layer-shell-qt poppler-qt6 qt6-multimedia pkgconf
