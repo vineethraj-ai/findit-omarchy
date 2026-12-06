@@ -230,7 +230,7 @@ Launch parseLaunch(int argc, char **argv)
 void printHelp()
 {
     std::fputs(
-        "findit 0.1.1\n"
+        "findit 3.2.0\n"
         "\n"
         "Usage:\n"
         "  findit [option]\n"
@@ -347,7 +347,7 @@ int main(int argc, char *argv[])
 {
     const Launch launch = parseLaunch(argc, argv);
     if (launch.version) {
-        std::fputs("findit 0.1.1\n", stdout);
+        std::fputs("findit 3.2.0\n", stdout);
         return 0;
     }
     if (launch.help) {
@@ -382,7 +382,7 @@ int main(int argc, char *argv[])
 
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("findit"));
-    app.setApplicationVersion(QStringLiteral("0.1.1"));
+    app.setApplicationVersion(QStringLiteral("3.2.0"));
     app.setDesktopFileName(QStringLiteral("findit"));
     app.setWindowIcon(QIcon(QStringLiteral(":/findit.svg")));
     QQuickStyle::setStyle(QStringLiteral("Material"));

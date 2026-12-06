@@ -2,7 +2,7 @@
 # Drop in to omacom/omarchy-pkgs as pkgbuilds/findit.
 
 pkgname=findit
-pkgver=0.1.1
+pkgver=3.2.0
 pkgrel=1
 pkgdesc='Local-first file search window for Omarchy'
 arch=('x86_64' 'aarch64')

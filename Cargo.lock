@@ -311,7 +311,7 @@ checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
 
 [[package]]
 name = "findit-bins"
-version = "0.1.1"
+version = "3.2.0"
 dependencies = [
  "findit-core",
  "findit-engine",
@@ -324,7 +324,7 @@ dependencies = [
 
 [[package]]
 name = "findit-core"
-version = "0.1.1"
+version = "3.2.0"
 dependencies = [
  "criterion",
  "memchr",
@@ -338,7 +338,7 @@ dependencies = [
 
 [[package]]
 name = "findit-engine"
-version = "0.1.1"
+version = "3.2.0"
 dependencies = [
  "findit-core",
  "findit-store",
@@ -351,7 +351,7 @@ dependencies = [
 
 [[package]]
 name = "findit-ffi"
-version = "0.1.1"
+version = "3.2.0"
 dependencies = [
  "findit-core",
  "findit-engine",
@@ -363,7 +363,7 @@ dependencies = [
 
 [[package]]
 name = "findit-store"
-version = "0.1.1"
+version = "3.2.0"
 dependencies = [
  "findit-core",
  "rusqlite",
@@ -375,7 +375,7 @@ dependencies = [
 
 [[package]]
 name = "findit-sys"
-version = "0.1.1"
+version = "3.2.0"
 dependencies = [
  "criterion",
  "findit-core",
