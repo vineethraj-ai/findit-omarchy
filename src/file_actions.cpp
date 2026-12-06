@@ -247,15 +247,15 @@ bool FileActions::undoTrash()
 void FileActions::pickDirectory()
 {
     QPointer<FileActions> self(this);
+    emit pickStarted();
     auto deliver = [self](const QString &path, const QString &error) {
         if (!self)
             return;
-        if (!error.isEmpty()) {
+        if (!error.isEmpty())
             emit self->pickFailed(error);
-            return;
-        }
-        if (!path.isEmpty())
+        else if (!path.isEmpty())
             emit self->directoryPicked(path);
+        emit self->pickFinished();
     };
 
     if (m_picker) {

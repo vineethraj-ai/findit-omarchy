@@ -197,6 +197,44 @@ void SettingsStore::setExcludePaths(const QStringList &paths) {
     emit changed();
 }
 
+bool SettingsStore::addExcludePath(const QString &path) {
+    const QString clean = QDir::cleanPath(path.trimmed());
+    if (clean.isEmpty() || !clean.startsWith(QLatin1Char('/'))) {
+        m_validationError = QStringLiteral("Excluded path must be an absolute path.");
+        emit changed();
+        return false;
+    }
+    m_validationError.clear();
+    if (m_excludePaths.contains(clean)) {
+        emit changed();
+        return true;
+    }
+    const QStringList previous = m_excludePaths;
+    m_excludePaths.append(clean);
+    if (!save()) {
+        m_excludePaths = previous;
+        emit changed();
+        return false;
+    }
+    emit changed();
+    return true;
+}
+
+bool SettingsStore::removeExcludePath(const QString &path) {
+    if (!m_excludePaths.contains(path))
+        return false;
+    m_validationError.clear();
+    const QStringList previous = m_excludePaths;
+    m_excludePaths.removeAll(path);
+    if (!save()) {
+        m_excludePaths = previous;
+        emit changed();
+        return false;
+    }
+    emit changed();
+    return true;
+}
+
 void SettingsStore::setIndexHidden(bool value) {
     if (m_indexHidden == value)
         return;

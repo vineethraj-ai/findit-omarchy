@@ -59,6 +59,8 @@ public:
     QString validateRoot(const QString &path) const;
     Q_INVOKABLE bool addRoot(const QString &path);
     Q_INVOKABLE bool removeRoot(const QString &path);
+    Q_INVOKABLE bool addExcludePath(const QString &path);
+    Q_INVOKABLE bool removeExcludePath(const QString &path);
 
     void setExcludeNames(const QStringList &names);
     void setExcludePaths(const QStringList &paths);

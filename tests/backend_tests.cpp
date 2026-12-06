@@ -11,6 +11,7 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
+#include "backend.h"
 #include "engine_bridge.h"
 #include "file_actions.h"
 #include "preview_provider.h"
@@ -282,6 +283,63 @@ private slots:
         QVERIFY(!QFileInfo::exists(path));
         QVERIFY(actions.undoTrash());
         QVERIFY(QFileInfo::exists(path));
+    }
+
+    void pickRootAndExcludePathLifecycle() {
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const QString rootA = dir.filePath(QStringLiteral("root-a"));
+        const QString rootB = dir.filePath(QStringLiteral("root-b"));
+        const QString excluded = dir.filePath(QStringLiteral("skip-me"));
+        const QString support = dir.filePath(QStringLiteral("support"));
+        const QString settingsPath = dir.filePath(QStringLiteral("settings.json"));
+        QVERIFY(QDir().mkpath(rootA));
+        QVERIFY(QDir().mkpath(rootB));
+        QVERIFY(QDir().mkpath(excluded));
+        QVERIFY(QDir().mkpath(support));
+        QVERIFY(writeEngineSettings(settingsPath, rootA, false));
+
+        struct FakePicker : FilePicker {
+            QString nextPath;
+            QString nextError;
+            void pickDirectory(
+                const std::function<void(const QString &, const QString &)> &callback) override {
+                callback(nextPath, nextError);
+            }
+        };
+
+        Backend backend(settingsPath, support, false);
+        auto picker = std::make_unique<FakePicker>();
+        FakePicker *pickerPtr = picker.get();
+        backend.actions()->setFilePicker(std::move(picker));
+
+        QSignalSpy startedSpy(backend.actions(), &FileActions::pickStarted);
+        QSignalSpy finishedSpy(backend.actions(), &FileActions::pickFinished);
+
+        // Pick an additional search root.
+        pickerPtr->nextPath = rootB;
+        backend.pickRoot();
+        QCOMPARE(startedSpy.count(), 1);
+        QCOMPARE(finishedSpy.count(), 1);
+        QVERIFY(backend.settings()->roots().contains(rootB));
+        QVERIFY(!backend.settings()->excludePaths().contains(rootB));
+
+        // Pick an excluded folder and verify removeExcludePath cleans it up.
+        pickerPtr->nextPath = excluded;
+        backend.pickExcludePath();
+        QCOMPARE(startedSpy.count(), 2);
+        QCOMPARE(finishedSpy.count(), 2);
+        QVERIFY(backend.settings()->excludePaths().contains(excluded));
+        QVERIFY(!backend.settings()->roots().contains(excluded));
+        QVERIFY(backend.settings()->removeExcludePath(excluded));
+        QVERIFY(!backend.settings()->excludePaths().contains(excluded));
+
+        // Cancelled pick still emits pickStarted and pickFinished so the overlay restores.
+        pickerPtr->nextPath.clear();
+        pickerPtr->nextError.clear();
+        backend.pickExcludePath();
+        QCOMPARE(startedSpy.count(), 3);
+        QCOMPARE(finishedSpy.count(), 3);
     }
 };
 

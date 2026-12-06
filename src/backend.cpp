@@ -253,6 +253,13 @@ void Backend::applySettings()
 
 void Backend::pickRoot()
 {
+    m_pickTarget = PickTarget::Root;
+    m_actions->pickDirectory();
+}
+
+void Backend::pickExcludePath()
+{
+    m_pickTarget = PickTarget::ExcludePath;
     m_actions->pickDirectory();
 }
 
@@ -395,7 +402,12 @@ void Backend::wire()
     connect(m_settings, &SettingsStore::changed, this, &Backend::stateChanged);
     connect(m_preview, &PreviewProvider::changed, this, &Backend::stateChanged);
     connect(m_actions, &FileActions::toastMessage, this, [this](const QString &message) { setToast(message); });
-    connect(m_actions, &FileActions::directoryPicked, m_settings, &SettingsStore::addRoot);
+    connect(m_actions, &FileActions::directoryPicked, this, [this](const QString &path) {
+        if (m_pickTarget == PickTarget::ExcludePath)
+            m_settings->addExcludePath(path);
+        else
+            m_settings->addRoot(path);
+    });
     connect(m_actions, &FileActions::pickFailed, this, [this](const QString &error) { setToast(error); });
 }
 

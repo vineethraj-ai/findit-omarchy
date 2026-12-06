@@ -458,6 +458,28 @@ int main(int argc, char *argv[])
     QObject::connect(backend.get(), &Backend::requestHide, window, &QWindow::hide);
     QObject::connect(backend.get(), &Backend::requestQuit, &app, &QCoreApplication::quit);
 
+    // LayerOverlay surfaces sit above normal xdg-toplevel windows such as the
+    // xdg-desktop-portal file chooser, and exclusive keyboard focus blocks it.
+    // Hide the overlay while a portal pick is open, then restore it on finish.
+    auto hiddenForPick = std::make_shared<bool>(false);
+    const QPointer<QQuickWindow> pickWindowPtr(window);
+    QObject::connect(backend->actions(), &FileActions::pickStarted, window, [pickWindowPtr, hiddenForPick] {
+        if (pickWindowPtr && pickWindowPtr->isVisible()) {
+            *hiddenForPick = true;
+            pickWindowPtr->hide();
+        }
+    });
+    QObject::connect(backend->actions(), &FileActions::pickFinished, window, [pickWindowPtr, hiddenForPick] {
+        if (!*hiddenForPick)
+            return;
+        *hiddenForPick = false;
+        if (!pickWindowPtr)
+            return;
+        pickWindowPtr->show();
+        pickWindowPtr->raise();
+        pickWindowPtr->requestActivate();
+    });
+
     QLocalServer server;
     if (!skipInstanceSocket()) {
         ensureSocketParent(socketPath);

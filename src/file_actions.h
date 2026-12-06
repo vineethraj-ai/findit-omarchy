@@ -43,6 +43,8 @@ signals:
     void canUndoTrashChanged();
     void toastChanged();
     void toastMessage(const QString &message);
+    void pickStarted();
+    void pickFinished();
     void directoryPicked(const QString &path);
     void pickFailed(const QString &error);
 

@@ -77,7 +77,6 @@ Dialog {
     onClosed: backend.applySettings()
     onOpened: {
         excludeNamesField.refresh();
-        excludePathsField.refresh();
     }
 
     // One name per line. TextArea, not TextField: a TextField hides every line
@@ -167,12 +166,25 @@ Dialog {
                 width: parent.width
                 spacing: 8
 
-                Label {
-                    text: qsTr("Search roots")
-                    font.bold: true
-                    color: theme.foreground
-                    wrapMode: Text.Wrap
+                RowLayout {
                     Layout.fillWidth: true
+                    spacing: 8
+
+                    Label {
+                        text: qsTr("Search roots")
+                        font.bold: true
+                        color: theme.foreground
+                        wrapMode: Text.Wrap
+                        Layout.fillWidth: true
+                        Layout.alignment: Qt.AlignVCenter
+                    }
+
+                    Button {
+                        text: qsTr("Add a folder")
+                        font.pixelSize: theme.textSize
+                        Material.roundedScale: theme.radius
+                        onClicked: backend.pickRoot()
+                    }
                 }
 
                 Repeater {
@@ -199,14 +211,6 @@ Dialog {
                             onClicked: backend.settings.removeRoot(modelData)
                         }
                     }
-                }
-
-                Button {
-                    text: qsTr("Add a folder")
-                    font.pixelSize: theme.textSize
-                    Material.roundedScale: theme.radius
-                    Layout.fillWidth: true
-                    onClicked: backend.pickRoot()
                 }
 
                 Text {
@@ -240,24 +244,51 @@ Dialog {
                     }
                 }
 
-                Label {
-                    text: qsTr("Excluded paths")
-                    font.bold: true
-                    color: theme.foreground
-                    wrapMode: Text.Wrap
+                RowLayout {
                     Layout.fillWidth: true
                     Layout.topMargin: 8
+                    spacing: 8
+
+                    Label {
+                        text: qsTr("Excluded paths")
+                        font.bold: true
+                        color: theme.foreground
+                        wrapMode: Text.Wrap
+                        Layout.fillWidth: true
+                        Layout.alignment: Qt.AlignVCenter
+                    }
+
+                    Button {
+                        text: qsTr("Add a folder")
+                        font.pixelSize: theme.textSize
+                        Material.roundedScale: theme.radius
+                        onClicked: backend.pickExcludePath()
+                    }
                 }
 
-                ExcludeListField {
-                    id: excludePathsField
-                    entries: backend.settings.excludePaths
-                    Layout.fillWidth: true
-                    Layout.minimumHeight: theme.textSize * 6 + 16
-                    Layout.preferredHeight: theme.textSize * 6 + 16
-                    Layout.maximumHeight: theme.textSize * 6 + 16
-                    onEdited: function (lines) {
-                        backend.settings.excludePaths = lines;
+                Repeater {
+                    model: backend.settings.excludePaths
+                    delegate: RowLayout {
+                        required property string modelData
+                        Layout.fillWidth: true
+                        spacing: 8
+
+                        Text {
+                            text: modelData
+                            textFormat: Text.PlainText
+                            elide: Text.ElideMiddle
+                            color: theme.foreground
+                            font.pixelSize: theme.textSize
+                            Layout.fillWidth: true
+                            Layout.alignment: Qt.AlignVCenter
+                        }
+
+                        Button {
+                            text: qsTr("Remove")
+                            font.pixelSize: theme.textSize
+                            Material.roundedScale: theme.radius
+                            onClicked: backend.settings.removeExcludePath(modelData)
+                        }
                     }
                 }
 

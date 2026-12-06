@@ -96,6 +96,7 @@ public:
     Q_INVOKABLE void compact();
     Q_INVOKABLE void applySettings();
     Q_INVOKABLE void pickRoot();
+    Q_INVOKABLE void pickExcludePath();
     Q_INVOKABLE QVariantMap whyRanked(int row);
     Q_INVOKABLE QVariantList historyForRow(int row);
     Q_INVOKABLE void nextPdfPage();
@@ -140,6 +141,8 @@ private:
     int m_selectedRow = -1;
     QString m_toast;
     QString m_pendingAction;
+    enum class PickTarget { Root, ExcludePath };
+    PickTarget m_pickTarget = PickTarget::Root;
     quint64 m_seenQueryId = 0;
     quint32 m_lastFileCount = 0;
     bool m_wasIndexing = false;
