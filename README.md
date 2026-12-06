@@ -1,5 +1,7 @@
 # Findit
 
+![Findit for Omarchy Linux](share/screenshot.png)
+
 Findit is a local-first file search window for [Omarchy](https://github.com/omacom/omarchy) (Arch Linux and Hyprland). The index stays on this computer. Findit is [MIT](LICENSE) licensed.
 
 ## Install
@@ -7,7 +9,7 @@ Findit is a local-first file search window for [Omarchy](https://github.com/omac
 From the AUR, install one of:
 
 - `findit-bin` — prebuilt `x86_64` and `aarch64` release
-- `findit` — built from the `v0.1.0` source tag
+- `findit` — built from the latest release source tag
 
 `findit-bin` provides `findit` and conflicts with the source package. On Omarchy, `omarchy update` upgrades AUR packages, including Findit once it is installed.
 
@@ -32,7 +34,11 @@ systemctl --user enable --now findit.service
 Add the binding from [`share/hyprland-example.lua`](share/hyprland-example.lua) to `~/.config/hypr/bindings.lua`:
 
 ```lua
-o.bind("ALT + SPACE", "Findit", "findit --toggle")
+-- Conflict-free shortcut on stock Omarchy:
+o.bind("SUPER + SLASH", "Findit", "findit --toggle")
+
+-- Or replace Omarchy's default ALT + SPACE dictation toggle:
+-- o.rebind("ALT + SPACE", "Findit", "findit --toggle")
 ```
 
 A window rule is optional.
