@@ -24,8 +24,8 @@ conflicts=('findit')
 source_x86_64=("$url/releases/download/v$pkgver/findit-$pkgver-linux-x86_64.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/findit-$pkgver-linux-aarch64.tar.gz")
 # updpkgsums fills the checksums from the release tarballs.
-sha256sums_x86_64=('7abe63f6a92e4459f0c1e0bb43bbf8f86b0f16a2209858b9a7befa33be9c3f6c')
-sha256sums_aarch64=('a2feb4994b5aa43a01570393be5a9415651e209ffae03b0d2228fc65ed80784f')
+sha256sums_x86_64=('3478801dd53070c1b8391869c358cee77a06ef2b4c38cf3352af3519fadaf76c')
+sha256sums_aarch64=('d7801cb6d77300b11977c283e05e4284d709c8d3948fe7e163626a3a27066ff1')
 
 package() {
   # Archive top level is the install prefix: bin/findit, lib/findit/findit-cli, share/.
