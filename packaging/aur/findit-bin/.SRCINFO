@@ -1,0 +1,26 @@
+pkgbase = findit-bin
+	pkgdesc = Local-first file search window for Omarchy
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/vineethraj-ai/findit-omarchy
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	depends = hicolor-icon-theme
+	depends = layer-shell-qt
+	depends = poppler-qt6
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-multimedia
+	depends = qt6-svg
+	depends = qt6-wayland
+	depends = xdg-desktop-portal
+	depends = xdg-utils
+	provides = findit
+	conflicts = findit
+	source_x86_64 = https://github.com/vineethraj-ai/findit-omarchy/releases/download/v0.1.0/findit-0.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 29e8afef89f711932a49f4d0482f4ac96a0ab8a9a4003afa21de5bbb443d8bb9
+	source_aarch64 = https://github.com/vineethraj-ai/findit-omarchy/releases/download/v0.1.0/findit-0.1.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = f9a97e0bde154b8447ee9c4e0e2f10b250e3bbd8556fd03edd11c0b979212e7d
+
+pkgname = findit-bin

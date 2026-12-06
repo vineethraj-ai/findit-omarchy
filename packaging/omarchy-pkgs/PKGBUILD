@@ -26,7 +26,7 @@ conflicts=('findit-bin')
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 # updpkgsums fills sha256sums from the tag tarball.
-sha256sums=()
+sha256sums=('b737b95d2ac1f2b6e64b4b5bfa9cd84bd2b90ea9d66803ac6c3c66b3b9effe2a')
 
 build() {
   cd "findit-omarchy-$pkgver"
