@@ -251,11 +251,14 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         let db = tmp.path().join("x.sqlite");
         make_wal_db(&db, 1);
+        // Hold the original descriptor like a live reader: Linux filesystems
+        // can immediately recycle an unlinked inode once no fd references it.
+        let _held = std::fs::File::open(&db).unwrap();
         let before = FileIdentity::of(&db).unwrap();
         assert_eq!(FileIdentity::of(&db), Some(before));
         crate::health::discard(&db).unwrap();
         assert_eq!(FileIdentity::of(&db), None);
-        make_wal_db(&db, 2); // APFS never reuses an inode number
+        make_wal_db(&db, 2);
 
         assert_ne!(FileIdentity::of(&db), Some(before));
     }

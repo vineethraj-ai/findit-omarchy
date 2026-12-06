@@ -1,3 +1,6 @@
 -- Add to ~/.config/hypr/bindings.lua:
-o.bind("ALT + SPACE", "Findit", "findit --toggle")
--- A window rule is optional.
+-- Conflict-free shortcut on stock Omarchy:
+o.bind("SUPER + SLASH", "Findit", "findit --toggle")
+
+-- Or replace Omarchy's default ALT + SPACE dictation toggle:
+-- o.rebind("ALT + SPACE", "Findit", "findit --toggle")

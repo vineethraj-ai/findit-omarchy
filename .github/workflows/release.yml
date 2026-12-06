@@ -120,6 +120,13 @@ jobs:
           sed -i "s/^pkgver=.*/pkgver=${version}/" PKGBUILD
           sed -i "s|^sha256sums_x86_64=.*|sha256sums_x86_64=('${sum_x86}')|" PKGBUILD
           sed -i "s|^sha256sums_aarch64=.*|sha256sums_aarch64=('${sum_arm}')|" PKGBUILD
+          if [[ -f .SRCINFO ]]; then
+            sed -i "s/^\tpkgver = .*/\tpkgver = ${version}/" .SRCINFO
+            sed -i "s|^\tsource_x86_64 = .*|\tsource_x86_64 = https://github.com/${GITHUB_REPOSITORY}/releases/download/v${version}/findit-${version}-linux-x86_64.tar.gz|" .SRCINFO
+            sed -i "s|^\tsource_aarch64 = .*|\tsource_aarch64 = https://github.com/${GITHUB_REPOSITORY}/releases/download/v${version}/findit-${version}-linux-aarch64.tar.gz|" .SRCINFO
+            sed -i "s/^\tsha256sums_x86_64 = .*/\tsha256sums_x86_64 = ${sum_x86}/" .SRCINFO
+            sed -i "s/^\tsha256sums_aarch64 = .*/\tsha256sums_aarch64 = ${sum_arm}/" .SRCINFO
+          fi
 
           test "$(grep -m1 '^pkgver=' PKGBUILD | cut -d= -f2)" = "$version"
           git config user.name "Findit release bot"
