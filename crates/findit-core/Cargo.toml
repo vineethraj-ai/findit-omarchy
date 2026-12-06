@@ -1,0 +1,30 @@
+[package]
+name = "findit-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+[dependencies]
+xxhash-rust.workspace = true
+memchr.workspace = true
+serde_json.workspace = true
+rustix.workspace = true
+
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true
+proptest.workspace = true
+criterion.workspace = true
+tempfile.workspace = true
+
+[[bench]]
+name = "s1_bench"
+harness = false
+
+[[bench]]
+name = "s2_bench"
+harness = false

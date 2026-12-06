@@ -1,0 +1,48 @@
+{
+  "single_values": [
+    {"value": 0, "encoded_len": 1, "bytes_hex": "00"},
+    {"value": 1, "encoded_len": 1, "bytes_hex": "01"},
+    {"value": 2, "encoded_len": 1, "bytes_hex": "02"},
+    {"value": 63, "encoded_len": 1, "bytes_hex": "3f"},
+    {"value": 64, "encoded_len": 1, "bytes_hex": "40"},
+    {"value": 127, "encoded_len": 1, "bytes_hex": "7f"},
+    {"value": 128, "encoded_len": 2, "bytes_hex": "8001"},
+    {"value": 129, "encoded_len": 2, "bytes_hex": "8101"},
+    {"value": 255, "encoded_len": 2, "bytes_hex": "ff01"},
+    {"value": 256, "encoded_len": 2, "bytes_hex": "8002"},
+    {"value": 300, "encoded_len": 2, "bytes_hex": "ac02"},
+    {"value": 16383, "encoded_len": 2, "bytes_hex": "ff7f"},
+    {"value": 16384, "encoded_len": 3, "bytes_hex": "808001"},
+    {"value": 16385, "encoded_len": 3, "bytes_hex": "818001"},
+    {"value": 65535, "encoded_len": 3, "bytes_hex": "ffff03"},
+    {"value": 65536, "encoded_len": 3, "bytes_hex": "808004"},
+    {"value": 2097151, "encoded_len": 3, "bytes_hex": "ffff7f"},
+    {"value": 2097152, "encoded_len": 4, "bytes_hex": "80808001"},
+    {"value": 16777216, "encoded_len": 4, "bytes_hex": "80808008"},
+    {"value": 268435455, "encoded_len": 4, "bytes_hex": "ffffff7f"},
+    {"value": 268435456, "encoded_len": 5, "bytes_hex": "8080808001"},
+    {"value": 4294967294, "encoded_len": 5, "bytes_hex": "feffffff0f"},
+    {"value": 4294967295, "encoded_len": 5, "bytes_hex": "ffffffff0f"}
+  ],
+  "posting_lists": [
+    {"ids": [], "encoded_len": 1, "bytes_hex": "00", "contains_probes": [{"id": 1, "present": false}, {"id": 2, "present": false}, {"id": 3, "present": false}, {"id": 5, "present": false}, {"id": 8, "present": false}, {"id": 9, "present": false}, {"id": 899, "present": false}, {"id": 900, "present": false}, {"id": 901, "present": false}, {"id": 4999999, "present": false}, {"id": 5000000, "present": false}, {"id": 5000001, "present": false}]},
+    {"ids": [1], "encoded_len": 2, "bytes_hex": "0101", "contains_probes": [{"id": 1, "present": true}, {"id": 2, "present": false}, {"id": 3, "present": false}, {"id": 5, "present": false}, {"id": 8, "present": false}, {"id": 9, "present": false}, {"id": 899, "present": false}, {"id": 900, "present": false}, {"id": 901, "present": false}, {"id": 4999999, "present": false}, {"id": 5000000, "present": false}, {"id": 5000001, "present": false}]},
+    {"ids": [1, 2, 3, 4, 5], "encoded_len": 6, "bytes_hex": "050101010101", "contains_probes": [{"id": 1, "present": true}, {"id": 2, "present": true}, {"id": 3, "present": true}, {"id": 5, "present": true}, {"id": 8, "present": false}, {"id": 9, "present": false}, {"id": 899, "present": false}, {"id": 900, "present": false}, {"id": 901, "present": false}, {"id": 4999999, "present": false}, {"id": 5000000, "present": false}, {"id": 5000001, "present": false}]},
+    {"ids": [1, 1000, 1000000], "encoded_len": 7, "bytes_hex": "0301e707d8fc3c", "contains_probes": [{"id": 1, "present": true}, {"id": 2, "present": false}, {"id": 3, "present": false}, {"id": 5, "present": false}, {"id": 8, "present": false}, {"id": 9, "present": false}, {"id": 899, "present": false}, {"id": 900, "present": false}, {"id": 901, "present": false}, {"id": 4999999, "present": false}, {"id": 5000000, "present": false}, {"id": 5000001, "present": false}]},
+    {"ids": [2, 5, 9, 900, 5000000], "encoded_len": 10, "bytes_hex": "05020304fb06bc8fb102", "contains_probes": [{"id": 1, "present": false}, {"id": 2, "present": true}, {"id": 3, "present": false}, {"id": 5, "present": true}, {"id": 8, "present": false}, {"id": 9, "present": true}, {"id": 899, "present": false}, {"id": 900, "present": true}, {"id": 901, "present": false}, {"id": 4999999, "present": false}, {"id": 5000000, "present": true}, {"id": 5000001, "present": false}]},
+    {"ids": [7, 8, 9, 400, 401, 5000000], "encoded_len": 11, "bytes_hex": "06070101870301af93b102", "contains_probes": [{"id": 1, "present": false}, {"id": 2, "present": false}, {"id": 3, "present": false}, {"id": 5, "present": false}, {"id": 8, "present": true}, {"id": 9, "present": true}, {"id": 899, "present": false}, {"id": 900, "present": false}, {"id": 901, "present": false}, {"id": 4999999, "present": false}, {"id": 5000000, "present": true}, {"id": 5000001, "present": false}]},
+    {"ids": [10, 20, 30, 158, 159, 16543, 100000, 4000000000], "encoded_len": 18, "bytes_hex": "080a0a0a800101808001818c05e0c2a6f30e", "contains_probes": [{"id": 1, "present": false}, {"id": 2, "present": false}, {"id": 3, "present": false}, {"id": 5, "present": false}, {"id": 8, "present": false}, {"id": 9, "present": false}, {"id": 899, "present": false}, {"id": 900, "present": false}, {"id": 901, "present": false}, {"id": 4999999, "present": false}, {"id": 5000000, "present": false}, {"id": 5000001, "present": false}]}
+  ],
+  "malformed_single_hex": [
+    "",
+    "80",
+    "808080808001",
+    "8080808010",
+    "ffffffff7f"
+  ],
+  "malformed_lists_hex": [
+    "03050001",
+    "03",
+    "02ffffffff0f02"
+  ]
+}

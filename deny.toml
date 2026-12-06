@@ -1,0 +1,74 @@
+[graph]
+all-features = true
+
+[advisories]
+ignore = []
+
+[licenses]
+unused-allowed-license = "allow"
+include-dev = true
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "Zlib",
+    "CC0-1.0",
+    "0BSD",
+    "MPL-2.0",
+    "BSL-1.0",
+]
+
+[[licenses.clarify]]
+crate = "findit-core"
+expression = "MIT"
+license-files = []
+
+[[licenses.clarify]]
+crate = "findit-store"
+expression = "MIT"
+license-files = []
+
+[[licenses.clarify]]
+crate = "findit-sys"
+expression = "MIT"
+license-files = []
+
+[[licenses.clarify]]
+crate = "findit-ffi"
+expression = "MIT"
+license-files = []
+
+[[licenses.clarify]]
+crate = "findit-bins"
+expression = "MIT"
+license-files = []
+
+[[licenses.clarify]]
+crate = "findit-parity"
+expression = "MIT"
+license-files = []
+
+[[licenses.clarify]]
+crate = "findit-engine"
+expression = "MIT"
+license-files = []
+
+[[licenses.clarify]]
+crate = "findit-ffi-dylib"
+expression = "MIT"
+license-files = []
+
+[bans]
+multiple-versions = "allow"
+wildcards = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

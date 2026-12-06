@@ -1,0 +1,4 @@
+# Bundled SQLite must match the engine's required compile options.
+# libsqlite3-sys applies these after its defaults, so -U clears the earlier -D.
+[env]
+LIBSQLITE3_FLAGS = "-USQLITE_THREADSAFE -DSQLITE_THREADSAFE=2 -DSQLITE_DQS=0 -USQLITE_ENABLE_LOAD_EXTENSION -DSQLITE_OMIT_LOAD_EXTENSION -DSQLITE_OMIT_DEPRECATED -DSQLITE_DEFAULT_WAL_SYNCHRONOUS=1"

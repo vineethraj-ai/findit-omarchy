@@ -1,0 +1,128 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+# Omarchy ships for x86_64 and aarch64, so does Findit. Each architecture is
+# built natively in an Arch container on a matching runner: the official
+# `archlinux` image is x86_64 only, so aarch64 uses the Arch Linux ARM rootfs
+# image on GitHub's native arm64 runner. Both jobs produce the archives the
+# PKGBUILDs expect: findit-${version}-linux-${arch}.tar.gz.
+jobs:
+  build:
+    name: Build linux-${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-latest
+            image: archlinux:latest
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            image: menci/archlinuxarm:base-devel
+    runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.image }}
+    steps:
+      - name: Install git
+        run: pacman -Sy --noconfirm --needed git
+
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          pacman -Sy --noconfirm --needed \
+            base-devel cmake gcc make rust cargo \
+            qt6-base qt6-declarative qt6-svg qt6-wayland qt6-tools \
+            layer-shell-qt poppler-qt6 qt6-multimedia pkgconf
+
+      - name: Build
+        run: ./bin/build
+
+      - name: Package release archive
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          archive="findit-${version}-linux-${{ matrix.arch }}.tar.gz"
+          cmake --install build --prefix /tmp/stage
+          tar -C /tmp/stage -czf "$archive" .
+          sha256sum "$archive" > "$archive.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: findit-linux-${{ matrix.arch }}
+          path: |
+            findit-*-linux-${{ matrix.arch }}.tar.gz
+            findit-*-linux-${{ matrix.arch }}.tar.gz.sha256
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Checksum the archives
+        run: |
+          cd dist
+          sha256sum ./*.tar.gz > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Upload release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/findit-*-linux-x86_64.tar.gz
+            dist/findit-*-linux-aarch64.tar.gz
+            dist/SHA256SUMS
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  aur:
+    needs: release
+    runs-on: ubuntu-latest
+    env:
+      AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+    steps:
+      # Runs only when the AUR deploy key is configured. It updates pkgver and
+      # both per-architecture sha256sums in findit-bin, then commits to the AUR.
+      - name: Update the AUR findit-bin PKGBUILD
+        if: env.AUR_SSH_PRIVATE_KEY != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          gh release download "v${version}" --repo "$GITHUB_REPOSITORY" --dir "$work" \
+            --pattern "findit-${version}-linux-*.tar.gz"
+
+          install -d -m700 "$HOME/.ssh"
+          printf '%s\n' "$AUR_SSH_PRIVATE_KEY" > "$HOME/.ssh/aur"
+          chmod 600 "$HOME/.ssh/aur"
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/aur -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+
+          git clone "ssh://aur@aur.archlinux.org/findit-bin.git" "$work/findit-bin"
+          cd "$work/findit-bin"
+
+          sum_x86="$(sha256sum "$work/findit-${version}-linux-x86_64.tar.gz" | cut -d' ' -f1)"
+          sum_arm="$(sha256sum "$work/findit-${version}-linux-aarch64.tar.gz" | cut -d' ' -f1)"
+          sed -i "s/^pkgver=.*/pkgver=${version}/" PKGBUILD
+          sed -i "s|^sha256sums_x86_64=.*|sha256sums_x86_64=('${sum_x86}')|" PKGBUILD
+          sed -i "s|^sha256sums_aarch64=.*|sha256sums_aarch64=('${sum_arm}')|" PKGBUILD
+
+          test "$(grep -m1 '^pkgver=' PKGBUILD | cut -d= -f2)" = "$version"
+          git config user.name "Findit release bot"
+          git config user.email "findit@users.noreply.github.com"
+          git commit -am "findit-bin ${version}"
+          git push origin HEAD:master

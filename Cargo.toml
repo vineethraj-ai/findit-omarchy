@@ -1,0 +1,46 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/findit-core",
+    "crates/findit-store",
+    "crates/findit-sys",
+    "crates/findit-engine",
+    "crates/findit-ffi",
+    "crates/findit-bins",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace.dependencies]
+findit-core = { path = "crates/findit-core" }
+findit-store = { path = "crates/findit-store" }
+findit-sys = { path = "crates/findit-sys" }
+findit-engine = { path = "crates/findit-engine" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tempfile = "3"
+proptest = "1"
+criterion = "0.5"
+libc = "0.2"
+rustix = { version = "1", default-features = false, features = ["fs", "std"] }
+xxhash-rust = { version = "0.8", features = ["xxh64"] }
+memmap2 = "0.9"
+memchr = "2"
+rusqlite = { version = "0.41.1", features = ["bundled", "functions", "hooks"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+debug = "line-tables-only"

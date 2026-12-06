@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Findit
+Name[da]=Findit
+Name[ar]=Findit
+Comment=Search files on this computer
+Comment[da]=Søg efter filer på denne computer
+Comment[ar]=ابحث عن الملفات على هذا الحاسوب
+Exec=findit --toggle
+Icon=findit
+Terminal=false
+Categories=Utility;
+StartupWMClass=findit

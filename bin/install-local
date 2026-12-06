@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+
+export PATH="$HOME/.cargo/bin:$PATH"
+root="$(cd "$(dirname "$0")/.." && pwd)"
+if [[ ! -x "$root/build/findit" ]]; then
+  "$root/bin/build"
+fi
+cmake --install "$root/build" --prefix "$HOME/.local"

@@ -1,0 +1,34 @@
+# Maintainer: Vineeth Rajendran
+
+pkgname=findit-bin
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Local-first file search window for Omarchy'
+arch=('x86_64' 'aarch64')
+url='https://github.com/vineethraj-ai/findit-omarchy'
+license=('MIT')
+depends=(
+  hicolor-icon-theme
+  layer-shell-qt
+  poppler-qt6
+  qt6-base
+  qt6-declarative
+  qt6-multimedia
+  qt6-svg
+  qt6-wayland
+  xdg-desktop-portal
+  xdg-utils
+)
+provides=('findit')
+conflicts=('findit')
+source_x86_64=("$url/releases/download/v$pkgver/findit-$pkgver-linux-x86_64.tar.gz")
+source_aarch64=("$url/releases/download/v$pkgver/findit-$pkgver-linux-aarch64.tar.gz")
+# updpkgsums fills the checksums from the release tarballs.
+sha256sums_x86_64=()
+sha256sums_aarch64=()
+
+package() {
+  # Archive top level is the install prefix: bin/findit, lib/findit/findit-cli, share/.
+  install -dm755 "$pkgdir/usr"
+  cp -a bin lib share "$pkgdir/usr/"
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Findit local file search index and overlay
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/findit --background
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

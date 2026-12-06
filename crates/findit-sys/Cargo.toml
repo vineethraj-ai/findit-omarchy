@@ -1,0 +1,28 @@
+[package]
+name = "findit-sys"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+findit-core.workspace = true
+libc.workspace = true
+memmap2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+xxhash-rust.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+notify = { version = "8", default-features = false }
+
+[dev-dependencies]
+tempfile.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "mmap_load_bench"
+harness = false

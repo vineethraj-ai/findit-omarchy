@@ -1,0 +1,28 @@
+[package]
+name = "findit-bins"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "findit-cli"
+path = "src/bin/findit.rs"
+
+[[bin]]
+name = "findit-helper"
+path = "src/bin/findit_helper.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+findit-core.workspace = true
+findit-store.workspace = true
+findit-sys.workspace = true
+findit-engine.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
